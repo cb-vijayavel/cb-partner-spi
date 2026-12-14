@@ -78,7 +78,7 @@
         },
         "chargebee_oauth": {
           "type": "object",
-          "description": "OAuth authentication configuration for integrating Chargebee with the E-invoicing provider. Specifies the OAuth type and the redirect URI used for the authorization callback.",
+          "description": "Not used. Chargebee does not support OAuth for E-invoicing providers; the adapter authenticates to Chargebee with the merchant's Chargebee API key. Do not set this field.",
           "properties": {
             "type": {
               "type": "string",
@@ -97,7 +97,7 @@
         },
         "webhook_configuration": {
           "type": "object",
-          "description": "Defines how the E-invoicing provider sends webhook notifications to Chargebee, including endpoint URL and authentication details.",
+          "description": "For Chargebee internal adapters only. Defines how the E-invoicing provider sends webhook notifications to Chargebee, including endpoint URL and authentication details. Partner adapters must not set this field; they report status through the Chargebee e-invoicing status callbacks.",
           "properties": {
             "endpoint_url": {
               "type": "string",
@@ -169,29 +169,7 @@
               "name": "Avalara API Key",
               "type": "text"
             }
-          ],
-          "chargebee_oauth": {
-            "type": "OAUTH2",
-            "redirect_uri": "https://app.chargebee.com/oauth/callback"
-          },
-          "webhook_configuration": {
-            "endpoint_url": "https://app.chargebee.com/einvoicing/webhooks/<einvoicing_provider_id>",
-            "webhook_authentication": {
-              "type": "HMAC",
-              "location": "body",
-              "field_path": "items[0].signature.value",
-              "algorithm_path": "items[0].signature.algorithm",
-              "fields": [
-                {
-                  "id": "webhook_secret_key",
-                  "name": "Avalara Webhook Secret",
-                  "type": "password",
-                  "is_required": true,
-                  "is_sensitive": true
-                }
-              ]
-            }
-          }
+          ]
         }
       ],
       "title": "APIConfiguration"

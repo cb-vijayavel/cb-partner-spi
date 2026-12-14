@@ -1027,11 +1027,9 @@ paths:
               $ref: '#/components/schemas/callback_document_status'
         required: true
       responses:
-        "200":
-          description: Callback payload received and validated successfully. No retry
+        "204":
+          description: Callback accepted. Chargebee returns no response body. No retry
             required.
-        "202":
-          description: Callback request accepted for asynchronous processing.
         "400":
           content:
             application/json:
@@ -1066,7 +1064,7 @@ paths:
             --header 'Content-Type: application/x-www-form-urlencoded' \
             --data-urlencode 'einvoicing_provider_id=avalara' \
             --data-urlencode 'status=ACCEPTED' \
-            --data-urlencode 'timestamp=2025-05-23T13:22:50.519Z'
+            --data-urlencode 'timestamp=1748006570'
             --data-urlencode 'provider_response={
               "source":"avalara",
               "received_at":"2025-12-29T12:17:47.791Z",
@@ -1092,7 +1090,7 @@ paths:
             --header 'Content-Type: application/x-www-form-urlencoded' \
             --data-urlencode 'einvoicing_provider_id=avalara' \
             --data-urlencode 'status=FAILED' \
-            --data-urlencode 'timestamp=2025-05-23T13:22:50.519Z' \
+            --data-urlencode 'timestamp=1748006570' \
             --data-urlencode 'errors[0][code]=MISSING_REQUIRED_DATA' \
             --data-urlencode 'errors[0][message]=The request did not contain a required property taxAmount' \
             --data-urlencode 'errors[0][help_url]=https://docs.example.com/errors#MISSING_REQUIRED_PARAMETER'
@@ -1105,12 +1103,12 @@ paths:
             --header 'Content-Type: application/x-www-form-urlencoded' \
             --data-urlencode 'einvoicing_provider_id=avalara' \
             --data-urlencode 'status=REJECTED' \
-            --data-urlencode 'timestamp=2025-09-04T08:17:30.112Z' \
+            --data-urlencode 'timestamp=1756973850' \
             --data-urlencode 'related_documents[0][document_id]=appresp_7gH1KLM' \
             --data-urlencode 'related_documents[0][document_type]=ubl-applicationresponse' \
             --data-urlencode 'related_documents[0][status]=SUCCESS' \
             --data-urlencode 'related_documents[0][flow]=INBOUND' \
-            --data-urlencode 'related_documents[0][timestamp]=2025-09-04T08:17:23.380Z' \
+            --data-urlencode 'related_documents[0][timestamp]=1756973843' \
             --data-urlencode 'related_documents[0][provider_response]={"source":"avalara","received_at":"2025-12-29T12:17:47.791Z","payload":{"id":"ad110f2d-9d0a-4435-a8ea-a36caaceb8c7","companyId":"304382fd-1268-4e7b-86db-a8d51ff309d5","status":"Complete"}}'
   /api/v2/credit_notes/{document_id}/einvoice_status:
     post:
@@ -1139,11 +1137,9 @@ paths:
               $ref: '#/components/schemas/callback_document_status'
         required: true
       responses:
-        "200":
-          description: Callback payload received and validated successfully. No retry
+        "204":
+          description: Callback accepted. Chargebee returns no response body. No retry
             required.
-        "202":
-          description: Callback request accepted for asynchronous processing.
         "400":
           content:
             application/json:
@@ -1178,7 +1174,7 @@ paths:
             --header 'Content-Type: application/x-www-form-urlencoded' \
             --data-urlencode 'einvoicing_provider_id=avalara' \
             --data-urlencode 'status=ACCEPTED' \
-            --data-urlencode 'timestamp=2025-05-23T13:22:50.519Z'
+            --data-urlencode 'timestamp=1748006570'
       - lang: cURL
         label: Credit note document submission failed
         source: |
@@ -1188,7 +1184,7 @@ paths:
             --header 'Content-Type: application/x-www-form-urlencoded' \
             --data-urlencode 'einvoicing_provider_id=avalara' \
             --data-urlencode 'status=FAILED' \
-            --data-urlencode 'timestamp=2025-05-23T13:22:50.519Z' \
+            --data-urlencode 'timestamp=1748006570' \
             --data-urlencode 'errors[0][code]=MISSING_REQUIRED_DATA' \
             --data-urlencode 'errors[0][message]=An Invoice shall at least have one VAT breakdown group' \
             --data-urlencode 'errors[0][help_url]=https://docs.example.com/errors#MISSING_REQUIRED_PARAMETER'
@@ -1595,7 +1591,7 @@ components:
       value:
         einvoicing_provider_id: avalara
         status: ACCEPTED
-        timestamp: 2025-05-23T13:22:50.519Z
+        timestamp: "1748006570"
         provider_response: |
           {
             "source": "avalara",
@@ -1634,13 +1630,13 @@ components:
       value:
         einvoicing_provider_id: avalara
         status: ACCEPTED
-        timestamp: 2025-05-23T13:22:50.519Z
+        timestamp: "1748006570"
     callback_document_status_failed_for_invoice:
       description: A sample callback notification indicating document submission failure.
       value:
         einvoicing_provider_id: avalara
         status: FAILED
-        timestamp: 2025-05-23T13:22:50.519Z
+        timestamp: "1748006570"
         errors:
         - code: MISSING_REQUIRED_DATA
           message: The request did not contain a required property 'taxAmount'
@@ -1650,7 +1646,7 @@ components:
       value:
         einvoicing_provider_id: avalara
         status: FAILED
-        timestamp: 2025-05-23T13:22:50.519Z
+        timestamp: "1748006570"
         errors:
         - code: MISSING_REQUIRED_DATA
           message: An Invoice shall at least have one VAT breakdown group
@@ -2404,7 +2400,9 @@ components:
     callback_document_status:
       properties:
         einvoicing_provider_id:
-          description: Identifier of the e‑invoicing provider
+          description: "Identifier of the e‑invoicing provider. Must match the provider\
+            \ the document was submitted through, or Chargebee rejects the callback."
+          example: avalara
           type: string
         status:
           description: Current status of the document after processing by the provider.
@@ -2421,7 +2419,9 @@ components:
           - PAID
           type: string
         timestamp:
-          description: Timestamp (UTC) in seconds indicating when the status was determined.
+          description: "Unix timestamp (UTC, epoch seconds) indicating when the status\
+            \ was determined."
+          example: "1748006570"
           type: string
         provider_response:
           description: |
@@ -2463,6 +2463,7 @@ components:
           maxItems: 10
           type: array
       required:
+      - einvoicing_provider_id
       - status
       - timestamp
       type: object
@@ -2515,8 +2516,9 @@ components:
           - OUTBOUND
           type: string
         timestamp:
-          description: Timestamp (UTC) in seconds indicating when the related document
-            status was determined.
+          description: "Unix timestamp (UTC, epoch seconds) indicating when the related\
+            \ document status was determined."
+          example: "1756973843"
           type: string
         provider_response:
           description: |

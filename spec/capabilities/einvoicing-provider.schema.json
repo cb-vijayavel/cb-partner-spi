@@ -76,25 +76,6 @@
             "$ref": "#/definitions/CredentialConfiguration"
           }
         },
-        "chargebee_oauth": {
-          "type": "object",
-          "description": "Not used. Chargebee does not support OAuth for E-invoicing providers; the adapter authenticates to Chargebee with the merchant's Chargebee API key. Do not set this field.",
-          "properties": {
-            "type": {
-              "type": "string",
-              "enum": [
-                "OAUTH2"
-              ],
-              "description": "The OAuth type."
-            },
-            "redirect_uri": {
-              "type": "string",
-              "format": "uri",
-              "description": "The redirect URI to which the E-invoicing provider will send the authorization code after successful authentication."
-            }
-          },
-          "required": ["type", "redirect_uri"]
-        },
         "webhook_configuration": {
           "type": "object",
           "description": "For Chargebee internal adapters only. Defines how the E-invoicing provider sends webhook notifications to Chargebee, including endpoint URL and authentication details. Partner adapters must not set this field; they report status through the Chargebee e-invoicing status callbacks.",

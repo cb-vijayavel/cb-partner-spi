@@ -8,10 +8,6 @@ name: Build Java 8 SPI jar
 
 on:
   workflow_dispatch:
-  # TEMPORARY (TAXENGG-4143): run on pushes to this branch to test before merge. Remove before merging.
-  push:
-    branches:
-      - fix/TAXENGG-4143
 
 permissions:
   contents: read

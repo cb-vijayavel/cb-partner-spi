@@ -1177,8 +1177,6 @@ paths:
 
         Chargebee uses this callback to update internal document tracking states and trigger downstream workflows such as customer notifications or audit logs.
 
-        This endpoint is **idempotent**, repeated submissions with the same `document_id` and `status` will not result in duplicate processing.
-
         Requires the merchant's Chargebee API key, sent with HTTP Basic authentication: the API key is the username and the password is empty.
       operationId: einvoicingDocumentStatusCallbackForInvoice
       security:
@@ -1297,8 +1295,6 @@ paths:
         The adapter receives a webhook from the provider, transforms the payload into Chargebee’s standardized schema, and forwards the final document status to this endpoint.
 
         Chargebee uses this callback to update internal document tracking states and trigger downstream workflows such as customer notifications or audit logs.
-
-        This endpoint is **idempotent**, repeated submissions with the same `document_id` and `status` will not result in duplicate processing.
 
         Requires the merchant's Chargebee API key, sent with HTTP Basic authentication: the API key is the username and the password is empty.
       operationId: einvoicingDocumentStatusCallbackForCreditNote

@@ -2862,6 +2862,7 @@ components:
         email:
           description: "Email address of the customer, when available. Used by networks\
             \ that deliver the document by email (for example ZUGFeRD)."
+          format: email
           type: string
       type: object
     main_document_accounting_customer_party:

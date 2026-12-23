@@ -6145,9 +6145,8 @@ components:
         Use `addresses` when the tax provider needs both the bill-to and ship-to addresses to determine tax, for example to apply sourcing rules for SaaS and digital products that depend on where the buyer is located. Tax providers that do not need it can ignore it.
 
         **Tax exemption**
-        - `isTaxExempt` is `true` when the customer is marked as tax exempt in Chargebee, or when one of their `taxIdentifiers` for this provider marks them as tax exempt. Otherwise it is `false`. When it is absent, treat the customer as not exempt.
+        - `isTaxExempt` is `true` when the customer is marked as tax exempt in Chargebee. Otherwise it is `false`. When it is absent, treat the customer as not exempt.
         - When it is `true`, do not charge tax on any line item. Return each line item with `taxExemptType` set to `CUSTOMER_EXEMPT`.
-        - Provider-specific exemption details, such as an exemption certificate number, are still sent in `taxIdentifiers`.
       example:
         addresses:
         - line1: 1 Market Street
@@ -6239,8 +6238,8 @@ components:
           maxItems: 10
           type: array
         isTaxExempt:
-          description: "Whether the customer is tax exempt, in Chargebee or through\
-            \ a tax identifier for this provider. See **Tax exemption** above."
+          description: Whether the customer is marked as tax exempt in Chargebee.
+            See **Tax exemption** above.
           type: boolean
         hasNexus:
           description: Determines whether a tax nexus exists between the Seller and

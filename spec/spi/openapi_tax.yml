@@ -1151,7 +1151,7 @@ components:
         Use `addresses` when the tax provider needs both the bill-to and ship-to addresses to determine tax, for example to apply sourcing rules for SaaS and digital products that depend on where the buyer is located. Tax providers that do not need it can ignore it.
 
         **Tax exemption**
-        - `isTaxExempt` is `true` when the customer is marked as tax exempt in Chargebee. Otherwise it is `false`. When it is absent, treat the customer as not exempt.
+        - `isTaxExempt` is `true` when the customer is marked as tax exempt in Chargebee.
         - When it is `true`, do not charge tax on any line item. Return each line item with `taxExemptType` set to `CUSTOMER_EXEMPT`.
       required:
         - customerCode

@@ -1152,7 +1152,11 @@ components:
 
         **Tax exemption**
         - `isTaxExempt` is `true` when the customer is marked as tax exempt in Chargebee.
-        - When it is `true`, do not charge tax on any line item. Return each line item with `taxExemptType` set to `CUSTOMER_EXEMPT`.
+        - When it is `true`, do not charge tax on any line item. Return each line item with:
+          - `taxExemptType` set to `CUSTOMER_EXEMPT`
+          - `taxExemptReason` set to the reason for the exemption
+          - `exemptAmount` set to the full `subtotal` of the line item
+          - `taxAmount` set to `0`
       required:
         - customerCode
         - address

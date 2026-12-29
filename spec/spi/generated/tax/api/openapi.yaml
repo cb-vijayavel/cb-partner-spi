@@ -1800,7 +1800,7 @@ components:
           subtotal: 110
           taxableAmount: 0
           taxAmount: 0
-          total: 0
+          total: 110
           taxes:
           - number: 1
             jurisdiction:
